@@ -1,5 +1,5 @@
 {
-  "titolo": "Quiz Pranzo",
+  "titolo": "Primo Showdown Kiron Bisceglie-Triggiano",
   "domande": [
     {
       "domanda": "In quale città è nato il panettone, secondo la tradizione?",
@@ -10,7 +10,7 @@
         "Genova"
       ],
       "corretta": 1,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Come si chiamano, secondo la tradizione, i tre Re Magi?",
@@ -21,7 +21,7 @@
         "Maurizio, Carlo e Giando"
       ],
       "corretta": 3,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Quanti mesi dell'anno hanno 28 giorni?",
@@ -32,7 +32,7 @@
         "7"
       ],
       "corretta": 2,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Qual è stato l'ultimo Paese a entrare nell'Unione europea, nel 2013?",
@@ -43,7 +43,7 @@
         "Estonia"
       ],
       "corretta": 1,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Quale animale può vivere per diversi giorni senza testa?",
@@ -54,7 +54,7 @@
         "Scarafaggio"
       ],
       "corretta": 4,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Qual è la capitale della Finlandia?",
@@ -65,7 +65,7 @@
         "Helsinki"
       ],
       "corretta": 4,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Qual è la capitale dell'Islanda?",
@@ -76,7 +76,7 @@
         "Bisceglie"
       ],
       "corretta": 1,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "In Harry Potter, come si chiama la casa dei Weasley?",
@@ -87,7 +87,7 @@
         "Il Nascondiglio"
       ],
       "corretta": 3,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "In quali anni Barack Obama è stato presidente degli Stati Uniti?",
@@ -98,7 +98,7 @@
         "Luglio 2010 - luglio 2015"
       ],
       "corretta": 1,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Quanti cuori ha un polpo?",
@@ -109,7 +109,7 @@
         "Tre"
       ],
       "corretta": 4,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Qual è l'unico mammifero capace di volare davvero?",
@@ -120,7 +120,7 @@
         "La gallina"
       ],
       "corretta": 3,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Come si chiama il martello di Thor nei film della Marvel?",
@@ -131,7 +131,7 @@
         "Cristal"
       ],
       "corretta": 3,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Chi ha dipinto la Gioconda?",
@@ -142,7 +142,7 @@
         "Claude Monet"
       ],
       "corretta": 1,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Qual è il vero nome di Freddie Mercury?",
@@ -153,7 +153,7 @@
         "Pantaleo D'Addato"
       ],
       "corretta": 3,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "In quale città si trova il famoso cartello con la scritta Hollywood?",
@@ -164,7 +164,7 @@
         "Manhattan"
       ],
       "corretta": 1,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Qual è lo stato più piccolo del mondo?",
@@ -175,7 +175,7 @@
         "San Marino"
       ],
       "corretta": 1,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Qual è il fiume più lungo d'Italia?",
@@ -186,7 +186,7 @@
         "Non lo so"
       ],
       "corretta": 2,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "In quale paese si trova la città di Timbuctù?",
@@ -197,7 +197,7 @@
         "Zambia"
       ],
       "corretta": 1,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Qual è la capitale dell'Australia?",
@@ -208,7 +208,7 @@
         "Canberra"
       ],
       "corretta": 4,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Chi è stato il primo presidente degli Stati Uniti?",
@@ -219,7 +219,7 @@
         "George Washington"
       ],
       "corretta": 4,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Che cosa identifica la categoria catastale A/4?",
@@ -230,7 +230,7 @@
         "Abitazioni in villini"
       ],
       "corretta": 1,
-      "tempo": 25
+      "tempo": 12
     },
     {
       "domanda": "Che cosa si intende per «ditta catastale»?",
@@ -241,7 +241,7 @@
         "Non sono problemi miei"
       ],
       "corretta": 3,
-      "tempo": 25
+      "tempo": 12
     },
     {
       "domanda": "Che differenza c'è tra trascrizione e registrazione del preliminare?",
@@ -252,7 +252,7 @@
         "La trascrizione è obbligatoria mentre la registrazione è facoltativa"
       ],
       "corretta": 3,
-      "tempo": 30
+      "tempo": 12
     },
     {
       "domanda": "Che effetto ha la trascrizione di una compravendita immobiliare?",
@@ -262,7 +262,7 @@
         "Fa acquistare il possesso dell'immobile"
       ],
       "corretta": 2,
-      "tempo": 25
+      "tempo": 12
     },
     {
       "domanda": "Con quali modalità si può effettuare un'ispezione ipotecaria?",
@@ -272,7 +272,7 @@
         "Solo per nota"
       ],
       "corretta": 1,
-      "tempo": 25
+      "tempo": 12
     },
     {
       "domanda": "Cosa viene depositato presso i registri immobiliari (ex Conservatoria)?",
@@ -282,7 +282,7 @@
         "Una copia degli atti relativi ai soli fabbricati"
       ],
       "corretta": 1,
-      "tempo": 25
+      "tempo": 12
     },
     {
       "domanda": "Entro quanti giorni da un atto il notaio deve eseguire la trascrizione?",
@@ -292,7 +292,7 @@
         "Entro 30 giorni"
       ],
       "corretta": 3,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Mutuo a rata variabile con spread 0,5% e cap 1,9%: quant'è il tasso se il parametro di riferimento è 0,5%?",
@@ -302,7 +302,7 @@
         "0,5%"
       ],
       "corretta": 1,
-      "tempo": 30
+      "tempo": 12
     },
     {
       "domanda": "Mutuo a rata variabile con spread 0,5% e cap 1,9%: quant'è il tasso se il parametro di riferimento è 1,5%?",
@@ -312,7 +312,7 @@
         "0,5%"
       ],
       "corretta": 2,
-      "tempo": 30
+      "tempo": 12
     },
     {
       "domanda": "In un'assicurazione, cos'è la franchigia?",
@@ -322,7 +322,7 @@
         "Lo scoperto percentuale a carico dell'assicurato"
       ],
       "corretta": 2,
-      "tempo": 25
+      "tempo": 12
     },
     {
       "domanda": "Da cosa sono caratterizzati i finanziamenti nella forma del mutuo fondiario?",
@@ -332,7 +332,7 @@
         "Garanzia reale (ipoteca di primo grado)"
       ],
       "corretta": 3,
-      "tempo": 25
+      "tempo": 12
     },
     {
       "domanda": "Estinto un mutuo, come si cancella l'ipoteca volontaria che lo garantiva?",
@@ -342,7 +342,7 @@
         "Solo con atto notarile, senza comunicazione della banca"
       ],
       "corretta": 2,
-      "tempo": 25
+      "tempo": 12
     },
     {
       "domanda": "Che cos'è il SECCI?",
@@ -352,7 +352,7 @@
         "Il sistema di segnalazione delle rate non pagate alla Centrale Rischi"
       ],
       "corretta": 2,
-      "tempo": 30
+      "tempo": 12
     },
     {
       "domanda": "Chi dà l'assenso alla cancellazione dell'ipoteca?",
@@ -362,7 +362,7 @@
         "L'Ufficio del registro"
       ],
       "corretta": 2,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Che cos'è la CTC?",
@@ -373,7 +373,7 @@
         "Consorzio tutela della CRIF"
       ],
       "corretta": 2,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Per non perdere le agevolazioni fiscali, il termine per il riacquisto della prima casa è in genere:",
@@ -384,7 +384,7 @@
         "Che me ne fotte a me, sono povero e non ho case"
       ],
       "corretta": 1,
-      "tempo": 25
+      "tempo": 12
     },
     {
       "domanda": "Se ho già la prima casa e ne acquisto un'altra come prima casa, entro quanto tempo devo vendere la vecchia per non perdere le agevolazioni fiscali?",
@@ -395,7 +395,7 @@
         "Ti ho già detto che sono povero!"
       ],
       "corretta": 3,
-      "tempo": 25
+      "tempo": 12
     },
     {
       "domanda": "In assenza di proroga, quanti giorni dura normalmente un contratto di mediazione di Kiron?",
@@ -406,7 +406,7 @@
         "150"
       ],
       "corretta": 4,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Come si chiama il presidente di Kiron Partner spa?",
@@ -417,7 +417,7 @@
         "Maurizio Di Pinto"
       ],
       "corretta": 1,
-      "tempo": 20
+      "tempo": 12
     },
     {
       "domanda": "Quanti anni compirà Massimo il 5 gennaio 2028?",
@@ -428,7 +428,7 @@
         "18"
       ],
       "corretta": 1,
-      "tempo": 15
+      "tempo": 12
     }
   ]
 }
