@@ -1,0 +1,8 @@
+{
+  "name": "quiz-sfida",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quiz multigiocatore: master sul proiettore, giocatori dal telefono",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0f3d3e">
+<title>Quiz Sfida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f3d3e;--bg2:#0b2f30;--ink:#fff;--soft:#b9d6d2;--acc:#ffd23f;--a0:#e2483d;--a1:#2f6fde;--a2:#e9a800;--a3:#2ea85b}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Lexend,system-ui,sans-serif;display:flex;flex-direction:column;transition:background .3s}
+body.good{background:#1f8a4c}body.bad{background:#b8372d}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#0003;font-size:15px;gap:10px}
+.top b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .sc{background:#fff2;border-radius:99px;padding:4px 12px;font-weight:600;white-space:nowrap}
+#app{flex:1;display:flex;flex-direction:column;padding:18px 16px calc(18px + env(safe-area-inset-bottom));gap:16px;min-height:0}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.big{font-size:34px;font-weight:800;line-height:1.1}
+.mid{font-size:22px;font-weight:600}
+.soft{color:var(--soft)}
+body.good .soft,body.bad .soft{color:#fffd}
+.join{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+.join input{width:100%;padding:16px;border-radius:14px;border:0;font-size:20px;text-align:center}
+.join button{background:var(--acc);color:#1d1a05;font-weight:800;padding:16px;font-size:20px}
+.err{color:#ffb4ac;font-weight:600;min-height:1.4em}
+.q{font-size:21px;font-weight:600;line-height:1.25}
+.tbar{height:8px;background:#fff2;border-radius:9px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.opts{flex:1;display:grid;gap:12px;grid-template-rows:repeat(var(--n),minmax(0,1fr))}
+.opt{display:flex;align-items:center;gap:14px;padding:14px 18px;color:#fff;font-size:20px;font-weight:600;text-align:left;transition:transform .12s,opacity .2s}
+.opt:active{transform:scale(.97)}
+.opt svg{flex:none;width:34px;height:34px}
+.opts.long .opt{font-size:16px;padding:10px 14px}.opts.xlong .opt{font-size:14px;line-height:1.25;padding:10px 12px}
+.opts.long,.opts.xlong{grid-template-rows:none;grid-auto-rows:minmax(64px,auto)}
+#app{overflow-y:auto}
+.opt .lt{flex:none;width:34px;height:34px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-weight:800}
+.opts.many{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(64px,auto);gap:10px}
+.opts.many .opt{font-size:16px;padding:10px 12px;gap:10px}
+.opt[disabled]{opacity:.3}
+.opt.sel{opacity:1;box-shadow:0 0 0 4px #fff}
+.mark{font-size:84px;line-height:1;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.pill{background:#0003;border-radius:14px;padding:12px 18px;font-size:18px}
+.dots span{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--soft);margin:0 4px;animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-8px)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+.leave{background:none;color:var(--soft);text-decoration:underline;font-size:14px;padding:6px}
+</style>
+<div class="top"><b id="tName">Quiz Sfida</b><span class="sc" id="tScore" hidden></span></div>
+<div id="app"><div class="center"><div class="dots"><span></span><span></span><span></span></div><div class="soft">Collegamento…</div></div></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SHAPES = [
+  '<svg viewBox="0 0 40 40"><path d="M20 5 36 34H4z" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20z" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="3" fill="#fff"/></svg>'];
+const COL = ['var(--a0)','var(--a1)','var(--a2)','var(--a3)','#8e44ad','#e67e22','#16a085','#d63a80','#6d4c41','#3949ab','#7c8c1f','#546e7a'];
+// fino a 4 risposte: forme; con più risposte: lettere A, B, C…
+const ICON = (i, n) => n > 4 ? `<b class="lt">${String.fromCharCode(65+i)}</b>` : SHAPES[i];
+const fmt = c => Math.round(c).toLocaleString('it-IT');
+const secs = ms => (ms/1000).toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})+' s';
+// tempi della classifica finale a scalata (uguali su master e telefoni)
+function sched(n){
+  const step = n>12 ? 650 : 1000; let t = 2500; const at = {};
+  for (let r=n; r>=4; r--){ at[r]=t; t+=step; }
+  const sw = n>3 ? t+1500 : 0;
+  at[3] = sw+1500; at[2] = at[3]+2500; at[1] = at[2]+4500;
+  return {at, sw, end: at[1]+500};
+}
+// coriandoli per il vincitore
+function confetti(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'); c.className='confetti'; document.body.append(c);
+  const x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight;
+  const cols = ['#ffd23f','#e2483d','#2f6fde','#2ea85b','#ffffff','#e9a800'];
+  const ps = Array.from({length:260}, (_,i) => ({x: W/2 + (Math.random()-.5)*W*.2, y: H*.55, vx:(Math.random()-.5)*22, vy:-Math.random()*22-8, s:6+Math.random()*8, r:Math.random()*6, vr:(Math.random()-.5)*.4, c:cols[i%cols.length]}));
+  const t0 = performance.now();
+  (function f(t){
+    x.clearRect(0,0,W,H);
+    for (const p of ps){ p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c; x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); x.restore();
+      if (p.y > H+20 && t-t0 < 5000){ p.x = Math.random()*W; p.y = -20; p.vy = Math.random()*3; p.vx=(Math.random()-.5)*4; } }
+    if (t-t0 < 9000) requestAnimationFrame(f); else c.remove();
+  })(t0);
+}
+
+
+const sgn = c => c===null||c===undefined ? '' : c>0 ? '+'+fmt(c) : c<0 ? '−'+fmt(-c) : '0';
+
+const store = { get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v)}catch{}} };
+let id = store.get('qs_id'); if(!id){ id = (crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now()); store.set('qs_id', id); }
+let polling=false; const STATE_URL='/api/state?role=player&id='+encodeURIComponent(id);
+let renaming=false, S=null, offset=0, viewKey='', tick=null, picked=null, joinErr='', joining=false, es=null;
+const serverNow = () => Date.now()+offset;
+const ord = n => n+'°';
+
+function connect(){
+  if (es) es.close();
+  es = new EventSource('/events?role=player&id='+encodeURIComponent(id));
+  es.onmessage = e => { S=JSON.parse(e.data); offset=S.serverNow-Date.now(); render(); };
+  es.onerror = () => { if(!S) $('#app').innerHTML='<div class="center"><div class="mid">Server non raggiungibile</div><div class="soft">Controlla la connessione. Riprovo da solo…</div></div>'; };
+
+  let got=false;
+  es.addEventListener('message', ()=>{ got=true; });
+  setTimeout(()=>{ if(!got && !polling){ es.close(); polling=true; poll(); } }, 4000);
+}
+async function poll(){
+  try{ const r=await fetch(STATE_URL,{cache:'no-store'}); if(r.ok){ S=await r.json(); offset=S.serverNow-Date.now(); render(); } }catch{}
+  setTimeout(poll, 900);
+}
+async function post(url, body){
+  const r = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j = await r.json().catch(()=>({})); if(!r.ok) { const e=new Error(j.error||'Errore'); e.rejoin=j.rejoin; throw e; } return j;
+}
+
+function render(){
+  if (renaming) S.me = null;
+  const me = S.me;
+  $('#tName').textContent = me ? me.name : (S.title||'Quiz Sfida');
+  $('#tScore').hidden = !me; if(me) $('#tScore').textContent = fmt(me.score)+' pt';
+  document.body.className = '';
+  let key;
+  if (!me) key='join';
+  else if (S.phase==='question') key='q'+S.q+(me.answer?'a':'')+(serverNow()<S.startedAt?'w':'');
+  else if (S.phase==='final') key='final'+finalStage();
+  else key=S.phase+S.q;
+  if (key!==viewKey || !me){ viewKey=key; build(); }
+  live();
+}
+
+function build(){
+  clearInterval(tick); tick=null;
+  const a=$('#app'), me=S.me;
+  if (!me){
+    if (a.querySelector('#name')) { $('#err').textContent=joinErr; return; }
+    a.innerHTML = `<div class="center"><div class="big">${esc(S.title||'Quiz Sfida')}</div><div class="soft">Scrivi il tuo nome per entrare in partita</div>
+      <form class="join" id="jf"><input id="name" maxlength="18" autocomplete="nickname" placeholder="Il tuo nome" value="${esc(store.get('qs_name')||'')}"><button>Entra</button><div class="err" id="err">${esc(joinErr)}</div></form>
+      ${S.phase!=='lobby'?'<div class="soft">La partita è già iniziata: entri dalla prossima domanda.</div>':''}</div>`;
+    $('#jf').onsubmit = async e => {
+      e.preventDefault(); if(joining) return; joining=true;
+      const n=$('#name').value.trim(); store.set('qs_name',n);
+      try{ await post('/api/join',{id,name:n}); joinErr=''; renaming=false; viewKey=''; }catch(err){ joinErr=err.message; $('#err').textContent=joinErr; }
+      joining=false;
+    };
+    return;
+  }
+  if (S.phase==='lobby'){
+    a.innerHTML = `<div class="center"><div class="mark">✓</div><div class="big">Ci sei, ${esc(me.name)}!</div><div class="soft">Guarda lo schermo grande: si parte a breve.</div><div class="pill" id="pc"></div><button class="leave" id="ren">Cambia nome</button></div>`;
+    $('#ren').onclick = () => { renaming=true; viewKey=''; render(); };
+  } else if (S.phase==='question'){
+    const q=S.question;
+    if (serverNow()<S.startedAt){
+      a.innerHTML = `<div class="center"><div class="soft">Domanda ${S.q+1} di ${S.total}</div><div class="big" id="cd"></div><div class="mid">Preparati!</div></div>`;
+    } else if (me.answer){
+      a.innerHTML = `<div class="center"><div class="opt sel" style="background:${COL[me.answer.choice]};border-radius:14px">${ICON(me.answer.choice,q.options.length)}<span>${esc(q.options[me.answer.choice])}</span></div><div class="mid">Risposta inviata!</div><div class="soft" id="wait"></div><div class="dots"><span></span><span></span><span></span></div></div>`;
+    } else {
+      picked=null;
+      a.innerHTML = `<div class="soft">Domanda ${S.q+1} di ${S.total}</div><div class="q">${esc(q.text)}</div><div class="tbar"><i id="tb"></i></div>
+        <div class="opts${(L=>L>80?' xlong':L>45?' long':'')(Math.max(...q.options.map(o=>o.length)))}${q.options.length>4?' many':''}" style="--n:${q.options.length}">${q.options.map((o,i)=>`<button class="opt" data-i="${i}" style="background:${COL[i]}">${ICON(i,q.options.length)}<span>${esc(o)}</span></button>`).join('')}</div><div class="err" id="err"></div>`;
+      a.querySelectorAll('.opt').forEach(b=>b.onclick = async () => {
+        if (picked!==null) return; picked=+b.dataset.i;
+        a.querySelectorAll('.opt').forEach(x=>{ x.disabled = x!==b; }); b.classList.add('sel');
+        if (navigator.vibrate) navigator.vibrate(30);
+        try{ await post('/api/answer',{id,q:S.q,choice:picked}); }
+        catch(err){ $('#err').textContent=err.message; if(err.rejoin){ viewKey=''; } }
+      });
+    }
+    tick=setInterval(clock,100); clock();
+  } else if (S.phase==='reveal' || S.phase==='leaderboard'){
+    const an=me.answer, ok=an&&an.correct;
+    if (S.phase==='reveal') document.body.className = ok?'good':'bad';
+    const q=S.question;
+    const head = S.phase==='reveal'
+      ? `<div class="mark">${ok?'✓':an?'✗':'⏱'}</div><div class="big">${ok?'Giusto!':an?'Sbagliato':'Tempo scaduto'}</div><div class="mid">${an?sgn(an.points)+' punti':'0 punti'}</div>${an&&an.ms!==null?`<div class="soft">Hai risposto in ${secs(an.ms)}</div>`:''}
+         ${!ok?`<div class="pill">Era: <b>${esc(q.options[q.correct])}</b></div>`:''}`
+      : `<div class="soft">Classifica dopo ${S.q+1} domand${S.q?'e':'a'}</div>`;
+    a.innerHTML = `<div class="center">${head}<div class="big" style="font-size:${S.phase==='reveal'?26:48}px">Sei ${ord(me.rank)}</div><div class="soft">${fmt(me.score)} punti${me.ahead?(me.ahead.gap>0?` · ${fmt(me.ahead.gap)} da ${esc(me.ahead.name)}`:` · pari con ${esc(me.ahead.name)}, che è stato più veloce`):me.rank===1?' · sei in testa!':''}</div></div>`;
+  } else if (S.phase==='final'){
+    const stage = finalStage();
+    if (stage < 2) tick = setInterval(render, 250);
+    if (stage === 0){
+      a.innerHTML = `<div class="center"><div class="big">Classifica finale</div><div class="mid">Guarda lo schermo grande…</div><div class="dots"><span></span><span></span><span></span></div><div class="soft">Si parte dall'ultimo posto fino al podio</div></div>`;
+    } else if (stage === 1){
+      a.innerHTML = `<div class="center"><div class="mark" style="color:var(--acc)">${me.rank}°</div><div class="big">${me.rank<=3?'Sei sul podio!':'Posizione finale: '+ord(me.rank)}</div><div class="mid">${fmt(me.score)} punti</div><div class="soft">${me.rank<=3?'Chi avrà vinto?':'Ora il podio sul grande schermo!'}</div></div>`;
+    } else {
+      if (me.rank===1) confetti();
+      a.innerHTML = `<div class="center"><div class="mark" style="color:var(--acc)">${me.rank}°</div><div class="big">${me.rank===1?'Hai vinto!':me.rank<=3?'Sei sul podio!':'Posizione finale: '+ord(me.rank)}</div><div class="mid">${fmt(me.score)} punti</div>
+      <div class="pill" style="text-align:left">${(S.podium||[]).map((p,i)=>`${i+1}. ${esc(p.name)} — ${fmt(p.score)}`).join('<br>')}</div><div class="soft">Grazie per aver giocato!</div></div>`;
+    }
+  }
+}
+
+function finalStage(){
+  const {at} = sched(S.playerCount), e = serverNow() - S.finalStart, r = S.me.rank;
+  return e < at[r] ? 0 : e < at[1] ? 1 : 2;
+}
+
+function live(){
+  if (S.phase==='lobby' && $('#pc')) $('#pc').textContent = S.playerCount===1?'Per ora ci sei solo tu':`${S.playerCount} giocatori in sala`;
+  if ($('#wait')) $('#wait').textContent = `${S.answered} di ${S.playerCount} hanno risposto`;
+}
+
+function clock(){
+  if (!S || S.phase!=='question') return;
+  const t=serverNow();
+  if (t<S.startedAt){ const c=$('#cd'); if(c) c.textContent=Math.ceil((S.startedAt-t)/1000); return; }
+  if ($('#cd')){ viewKey=''; render(); return; }
+  const tb=$('#tb'); if(tb){ const p=Math.max(0,(S.endsAt-t)/(S.endsAt-S.startedAt)); tb.style.width=(p*100)+'%'; tb.style.background=p<.25?'var(--a0)':'var(--acc)'; }
+}
+
+// tiene lo schermo acceso durante la partita
+async function wake(){ try{ if('wakeLock' in navigator) await navigator.wakeLock.request('screen'); }catch{} }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ wake(); if(!polling && (!es||es.readyState===2)) connect(); } });
+document.addEventListener('click', wake, {once:true});
+connect();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: quiz-pranzo
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /ping
+    envVars:
+      - key: HOST_KEY
+        sync: false

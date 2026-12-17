@@ -1,0 +1,434 @@
+{
+  "titolo": "Quiz Pranzo",
+  "domande": [
+    {
+      "domanda": "In quale città è nato il panettone, secondo la tradizione?",
+      "risposte": [
+        "Milano",
+        "Torino",
+        "Verona",
+        "Genova"
+      ],
+      "corretta": 1,
+      "tempo": 20
+    },
+    {
+      "domanda": "Come si chiamano, secondo la tradizione, i tre Re Magi?",
+      "risposte": [
+        "Melchiorre, Pietro e Giovanni",
+        "Luca, Pietro e Gabriele",
+        "Gaspare, Melchiorre e Baldassarre",
+        "Maurizio, Carlo e Giando"
+      ],
+      "corretta": 3,
+      "tempo": 20
+    },
+    {
+      "domanda": "Quanti mesi dell'anno hanno 28 giorni?",
+      "risposte": [
+        "1",
+        "12",
+        "5",
+        "7"
+      ],
+      "corretta": 2,
+      "tempo": 20
+    },
+    {
+      "domanda": "Qual è stato l'ultimo Paese a entrare nell'Unione europea, nel 2013?",
+      "risposte": [
+        "Croazia",
+        "Romania",
+        "Bulgaria",
+        "Estonia"
+      ],
+      "corretta": 1,
+      "tempo": 20
+    },
+    {
+      "domanda": "Quale animale può vivere per diversi giorni senza testa?",
+      "risposte": [
+        "Anatra",
+        "Gallina",
+        "Formica",
+        "Scarafaggio"
+      ],
+      "corretta": 4,
+      "tempo": 20
+    },
+    {
+      "domanda": "Qual è la capitale della Finlandia?",
+      "risposte": [
+        "Praga",
+        "Cracovia",
+        "Tallinn",
+        "Helsinki"
+      ],
+      "corretta": 4,
+      "tempo": 20
+    },
+    {
+      "domanda": "Qual è la capitale dell'Islanda?",
+      "risposte": [
+        "Reykjavík",
+        "Tallinn",
+        "Vienna",
+        "Bisceglie"
+      ],
+      "corretta": 1,
+      "tempo": 20
+    },
+    {
+      "domanda": "In Harry Potter, come si chiama la casa dei Weasley?",
+      "risposte": [
+        "Il Covo",
+        "La Grotta",
+        "La Tana",
+        "Il Nascondiglio"
+      ],
+      "corretta": 3,
+      "tempo": 20
+    },
+    {
+      "domanda": "In quali anni Barack Obama è stato presidente degli Stati Uniti?",
+      "risposte": [
+        "Gennaio 2009 - gennaio 2017",
+        "Marzo 2007 - marzo 2017",
+        "Dicembre 2014 - dicembre 2019",
+        "Luglio 2010 - luglio 2015"
+      ],
+      "corretta": 1,
+      "tempo": 20
+    },
+    {
+      "domanda": "Quanti cuori ha un polpo?",
+      "risposte": [
+        "Uno",
+        "Sei",
+        "Due",
+        "Tre"
+      ],
+      "corretta": 4,
+      "tempo": 20
+    },
+    {
+      "domanda": "Qual è l'unico mammifero capace di volare davvero?",
+      "risposte": [
+        "La zanzara",
+        "Il delfino",
+        "Il pipistrello",
+        "La gallina"
+      ],
+      "corretta": 3,
+      "tempo": 20
+    },
+    {
+      "domanda": "Come si chiama il martello di Thor nei film della Marvel?",
+      "risposte": [
+        "Leopoldo",
+        "Vetra",
+        "Mjolnir",
+        "Cristal"
+      ],
+      "corretta": 3,
+      "tempo": 20
+    },
+    {
+      "domanda": "Chi ha dipinto la Gioconda?",
+      "risposte": [
+        "Leonardo da Vinci",
+        "Pablo Picasso",
+        "Vincenzo Palermo",
+        "Claude Monet"
+      ],
+      "corretta": 1,
+      "tempo": 20
+    },
+    {
+      "domanda": "Qual è il vero nome di Freddie Mercury?",
+      "risposte": [
+        "Will Anthony",
+        "Freddie Bulsara",
+        "Farrokh Bulsara",
+        "Pantaleo D'Addato"
+      ],
+      "corretta": 3,
+      "tempo": 20
+    },
+    {
+      "domanda": "In quale città si trova il famoso cartello con la scritta Hollywood?",
+      "risposte": [
+        "Los Angeles",
+        "Giovinazzo",
+        "Las Vegas",
+        "Manhattan"
+      ],
+      "corretta": 1,
+      "tempo": 20
+    },
+    {
+      "domanda": "Qual è lo stato più piccolo del mondo?",
+      "risposte": [
+        "Città del Vaticano",
+        "Lussemburgo",
+        "Liechtenstein",
+        "San Marino"
+      ],
+      "corretta": 1,
+      "tempo": 20
+    },
+    {
+      "domanda": "Qual è il fiume più lungo d'Italia?",
+      "risposte": [
+        "Reno",
+        "Po",
+        "Tevere",
+        "Non lo so"
+      ],
+      "corretta": 2,
+      "tempo": 20
+    },
+    {
+      "domanda": "In quale paese si trova la città di Timbuctù?",
+      "risposte": [
+        "Mali",
+        "Malesia",
+        "Ecuador",
+        "Zambia"
+      ],
+      "corretta": 1,
+      "tempo": 20
+    },
+    {
+      "domanda": "Qual è la capitale dell'Australia?",
+      "risposte": [
+        "Melbourne",
+        "Molfetta",
+        "Sydney",
+        "Canberra"
+      ],
+      "corretta": 4,
+      "tempo": 20
+    },
+    {
+      "domanda": "Chi è stato il primo presidente degli Stati Uniti?",
+      "risposte": [
+        "Maurizio Di Pinto",
+        "Theodore Roosevelt",
+        "Ronald Reagan",
+        "George Washington"
+      ],
+      "corretta": 4,
+      "tempo": 20
+    },
+    {
+      "domanda": "Che cosa identifica la categoria catastale A/4?",
+      "risposte": [
+        "Abitazioni di tipo popolare",
+        "Abitazioni di tipo signorile",
+        "Abitazioni ultra popolari",
+        "Abitazioni in villini"
+      ],
+      "corretta": 1,
+      "tempo": 25
+    },
+    {
+      "domanda": "Che cosa si intende per «ditta catastale»?",
+      "risposte": [
+        "L'elenco dei proprietari effettivi",
+        "L'impresa che ha costruito il fabbricato",
+        "L'elenco degli intestatari risultanti in catasto",
+        "Non sono problemi miei"
+      ],
+      "corretta": 3,
+      "tempo": 25
+    },
+    {
+      "domanda": "Che differenza c'è tra trascrizione e registrazione del preliminare?",
+      "risposte": [
+        "Nessuna, sono sinonimi",
+        "La registrazione rende il preliminare opponibile ai terzi",
+        "La trascrizione tutela da trascrizioni e iscrizioni successive, la registrazione è un adempimento fiscale",
+        "La trascrizione è obbligatoria mentre la registrazione è facoltativa"
+      ],
+      "corretta": 3,
+      "tempo": 30
+    },
+    {
+      "domanda": "Che effetto ha la trascrizione di una compravendita immobiliare?",
+      "risposte": [
+        "Fa acquistare la proprietà dell'immobile",
+        "Rende l'acquisto opponibile ai terzi",
+        "Fa acquistare il possesso dell'immobile"
+      ],
+      "corretta": 2,
+      "tempo": 25
+    },
+    {
+      "domanda": "Con quali modalità si può effettuare un'ispezione ipotecaria?",
+      "risposte": [
+        "Per soggetto, per immobile e per nota",
+        "Solo per soggetto e per immobile",
+        "Solo per nota"
+      ],
+      "corretta": 1,
+      "tempo": 25
+    },
+    {
+      "domanda": "Cosa viene depositato presso i registri immobiliari (ex Conservatoria)?",
+      "risposte": [
+        "Una copia degli atti relativi a immobili soggetti a trascrizione o iscrizione",
+        "Una copia delle sole compravendite",
+        "Una copia degli atti relativi ai soli fabbricati"
+      ],
+      "corretta": 1,
+      "tempo": 25
+    },
+    {
+      "domanda": "Entro quanti giorni da un atto il notaio deve eseguire la trascrizione?",
+      "risposte": [
+        "Entro 7 giorni",
+        "Entro 2 giorni",
+        "Entro 30 giorni"
+      ],
+      "corretta": 3,
+      "tempo": 20
+    },
+    {
+      "domanda": "Mutuo a rata variabile con spread 0,5% e cap 1,9%: quant'è il tasso se il parametro di riferimento è 0,5%?",
+      "risposte": [
+        "1%",
+        "1,9%",
+        "0,5%"
+      ],
+      "corretta": 1,
+      "tempo": 30
+    },
+    {
+      "domanda": "Mutuo a rata variabile con spread 0,5% e cap 1,9%: quant'è il tasso se il parametro di riferimento è 1,5%?",
+      "risposte": [
+        "1,5%",
+        "1,9%",
+        "0,5%"
+      ],
+      "corretta": 2,
+      "tempo": 30
+    },
+    {
+      "domanda": "In un'assicurazione, cos'è la franchigia?",
+      "risposte": [
+        "L'arco temporale in cui la polizza non è attiva",
+        "L'importo fisso di danno a carico dell'assicurato",
+        "Lo scoperto percentuale a carico dell'assicurato"
+      ],
+      "corretta": 2,
+      "tempo": 25
+    },
+    {
+      "domanda": "Da cosa sono caratterizzati i finanziamenti nella forma del mutuo fondiario?",
+      "risposte": [
+        "Breve durata",
+        "Garanzia personale",
+        "Garanzia reale (ipoteca di primo grado)"
+      ],
+      "corretta": 3,
+      "tempo": 25
+    },
+    {
+      "domanda": "Estinto un mutuo, come si cancella l'ipoteca volontaria che lo garantiva?",
+      "risposte": [
+        "Con una comunicazione della banca autenticata dal notaio",
+        "Con la comunicazione che la banca invia d'ufficio al servizio di pubblicità immobiliare",
+        "Solo con atto notarile, senza comunicazione della banca"
+      ],
+      "corretta": 2,
+      "tempo": 25
+    },
+    {
+      "domanda": "Che cos'è il SECCI?",
+      "risposte": [
+        "Il prospetto informativo europeo standardizzato per i mutui ipotecari",
+        "Le informazioni europee di base sul credito ai consumatori: il documento precontrattuale per confrontare le offerte di credito al consumo",
+        "Il sistema di segnalazione delle rate non pagate alla Centrale Rischi"
+      ],
+      "corretta": 2,
+      "tempo": 30
+    },
+    {
+      "domanda": "Chi dà l'assenso alla cancellazione dell'ipoteca?",
+      "risposte": [
+        "Il notaio",
+        "La banca (creditore)",
+        "L'Ufficio del registro"
+      ],
+      "corretta": 2,
+      "tempo": 20
+    },
+    {
+      "domanda": "Che cos'è la CTC?",
+      "risposte": [
+        "Consorzio tutela dei consumatori",
+        "Consorzio per la tutela del credito",
+        "Consorzio tutela cattivi pagatori",
+        "Consorzio tutela della CRIF"
+      ],
+      "corretta": 2,
+      "tempo": 20
+    },
+    {
+      "domanda": "Per non perdere le agevolazioni fiscali, il termine per il riacquisto della prima casa è in genere:",
+      "risposte": [
+        "1 anno dalla vendita",
+        "2 anni dalla vendita",
+        "Non c'è un termine, l'importante è averne avuto il possesso",
+        "Che me ne fotte a me, sono povero e non ho case"
+      ],
+      "corretta": 1,
+      "tempo": 25
+    },
+    {
+      "domanda": "Se ho già la prima casa e ne acquisto un'altra come prima casa, entro quanto tempo devo vendere la vecchia per non perdere le agevolazioni fiscali?",
+      "risposte": [
+        "12 mesi",
+        "36 mesi",
+        "24 mesi",
+        "Ti ho già detto che sono povero!"
+      ],
+      "corretta": 3,
+      "tempo": 25
+    },
+    {
+      "domanda": "In assenza di proroga, quanti giorni dura normalmente un contratto di mediazione di Kiron?",
+      "risposte": [
+        "90",
+        "60",
+        "180",
+        "150"
+      ],
+      "corretta": 4,
+      "tempo": 20
+    },
+    {
+      "domanda": "Come si chiama il presidente di Kiron Partner spa?",
+      "risposte": [
+        "Oscar Cosentini",
+        "Renato Landoni",
+        "Carlo Tenconi",
+        "Maurizio Di Pinto"
+      ],
+      "corretta": 1,
+      "tempo": 20
+    },
+    {
+      "domanda": "Quanti anni compirà Massimo il 5 gennaio 2028?",
+      "risposte": [
+        "50",
+        "49",
+        "51",
+        "18"
+      ],
+      "corretta": 1,
+      "tempo": 15
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Sfida — master</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f3d3e;--bg2:#0b2f30;--ink:#fff;--soft:#b9d6d2;--acc:#ffd23f;
+--a0:#e2483d;--a1:#2f6fde;--a2:#e9a800;--a3:#2ea85b;--ok:#2ea85b;--no:#e2483d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 Lexend,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2{margin:0;line-height:1.08;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:10px;padding:14px 24px;background:var(--bg2)}
+header .t{min-width:140px}
+header .t{font-weight:800;font-size:22px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .pill{background:#ffffff1a;padding:6px 14px;border-radius:99px;font-size:16px;white-space:nowrap}
+.ghost{background:#ffffff1a;color:var(--ink);padding:10px 13px;font-size:15px}
+.ghost:hover{background:#ffffff30}
+#next{background:var(--acc);color:#1d1a05;font-weight:800;padding:12px 26px;font-size:19px}
+#next:disabled{opacity:.4;cursor:default}
+#bBoard{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc);font-weight:600}
+</style>
+<header>
+  <div class="t" id="title">Quiz Sfida</div>
+  <span class="pill" id="counter"></span>
+  <span class="pill" id="pcount">0 giocatori</span>
+  <button class="ghost" id="bLoad">Domande</button>
+  <button class="ghost" id="bReset">Ricomincia</button>
+  <button class="ghost" id="bFull">Schermo intero</button>
+  <button class="ghost" id="bBoard" hidden>Classifica parziale</button>
+  <button id="next">Inizia</button>
+</header>
+
+<style>
+main{flex:1;display:flex;min-height:0;padding:28px}
+.view{flex:1;display:flex;gap:28px;min-height:0;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+/* lobby */
+.join{flex:0 0 42%;background:#fff;color:#0d2b2b;border-radius:24px;padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.join .lbl{font-size:20px;color:#3b5f5d}
+.join .url{font-size:clamp(24px,3.2vw,44px);font-weight:800;word-break:break-all;line-height:1.1}
+#qr{width:min(34vh,320px);aspect-ratio:1}
+.lobby-r{flex:1;display:flex;flex-direction:column;gap:18px}
+.lobby-r h1{font-size:clamp(34px,4vw,56px)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;overflow:auto}
+.chip{background:#ffffff1f;padding:12px 20px;border-radius:14px;font-size:24px;font-weight:600;animation:pop .3s ease;display:flex;gap:10px;align-items:center}
+.chip.off{opacity:.45}
+.chip button{background:none;color:var(--soft);padding:0 4px;font-size:20px;line-height:1}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.hint{color:var(--soft);font-size:18px}
+</style>
+
+<style>
+/* domanda */
+.qwrap{flex:1;display:flex;flex-direction:column;gap:22px;min-height:0}
+.qtop{display:flex;gap:24px;align-items:center}
+.qtext{flex:1;font-size:clamp(30px,3.6vw,58px);font-weight:800;line-height:1.12}
+.timer{flex:none;width:130px;height:130px;position:relative}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;font-weight:800}
+.qmid{display:flex;gap:20px;align-items:center;color:var(--soft);font-size:22px}
+.qmid strong{color:var(--ink);font-size:34px}
+.opts{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;min-height:0}
+.opt{border-radius:20px;padding:20px 26px;display:flex;align-items:center;gap:20px;font-size:clamp(22px,2.4vw,40px);font-weight:600;position:relative;transition:opacity .3s,transform .3s;overflow:hidden}
+.opt svg{flex:none;width:52px;height:52px}
+.opts.long .opt{font-size:clamp(18px,1.9vw,30px)}.opts.xlong .opt{font-size:clamp(16px,1.45vw,24px);line-height:1.2}
+.opts.long .opt svg,.opts.xlong .opt svg{width:40px;height:40px}
+.opt .lt{flex:none;width:52px;height:52px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-weight:800}
+.opts.many{gap:12px}.opts.many .opt{font-size:clamp(18px,1.8vw,28px);padding:10px 20px}.opts.many .opt .lt{width:40px;height:40px;font-size:22px}
+.opts.many .opt .cnt{font-size:30px}.opts.many .opt .names,.opts.many .win::after{display:none}
+.opt .ot{flex:1}
+.opt .cnt{font-size:44px;font-weight:800}
+.opt .names{position:absolute;left:96px;right:20px;bottom:10px;font-size:17px;font-weight:400;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .bar{position:absolute;left:0;bottom:0;height:6px;background:#fff8;transition:width .8s ease}
+.dim{opacity:.28;transform:scale(.97)}
+.win{box-shadow:0 0 0 6px #fff;transform:scale(1.02)}
+.win::after{content:"✓";position:absolute;right:18px;top:8px;font-size:30px}
+.ready{flex:1;display:grid;place-items:center;text-align:center}
+.ready .n{font-size:180px;font-weight:800;color:var(--acc);line-height:1}
+.ready .s{font-size:30px;color:var(--soft)}
+/* stato risposte live */
+.side{flex:0 0 260px;display:flex;flex-direction:column;gap:8px;overflow:auto;background:var(--bg2);border-radius:18px;padding:16px}
+.side h3{margin:0 0 6px;font-size:18px;color:var(--soft);font-weight:600}
+.pr{display:flex;align-items:center;gap:10px;font-size:18px;padding:6px 8px;border-radius:10px}
+.pr .d{width:22px;height:22px;border-radius:50%;flex:none;background:#ffffff26;display:grid;place-items:center;font-size:13px}
+.pr.y .d{background:var(--acc);color:#1d1a05}
+.pr .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr .g{font-weight:800}
+.pr .tm{color:var(--soft);font-size:14px}
+.pr .g.p{color:#9ef0b8}.pr .g.z{color:#ff9d94}
+.side.many{flex-basis:440px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:2px 10px}
+.side.many h3{grid-column:1/-1}.side.many .pr{font-size:16px;padding:3px 4px}
+</style>
+
+<style>
+/* classifica */
+.board{flex:1;display:flex;flex-direction:column;gap:12px;max-width:1100px;margin:0 auto;width:100%}
+.board h1{font-size:clamp(34px,4vw,56px);margin-bottom:8px}
+.row{display:flex;align-items:center;gap:18px;background:#ffffff14;border-radius:16px;padding:12px 22px;font-size:26px;animation:in .4s ease both}
+.row .r{width:48px;font-weight:800;color:var(--acc)}
+.row .nm{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .mv{font-size:18px;width:46px;color:var(--soft)}
+.row .mv.up{color:#9ef0b8}
+.row .add{font-size:20px;color:#9ef0b8;width:100px;text-align:right}.row .add.neg{color:#ff9d94}
+.row .sc{font-weight:800;width:120px;text-align:right}
+.rows{display:grid;gap:10px}.rows.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.rows.two .row{font-size:20px;padding:7px 14px;gap:10px}.rows.two .r{width:34px}.rows.two .mv{width:36px;font-size:15px}.rows.two .add{width:72px;font-size:16px}.rows.two .sc{width:84px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:24px;flex:1;min-height:0}
+.pod{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(26vw,300px)}
+.pod .nm{font-size:clamp(24px,2.6vw,40px);font-weight:800;text-align:center;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pod .sc{color:var(--soft);font-size:22px}
+.pod .blk{width:100%;border-radius:18px 18px 0 0;display:grid;place-items:start center;padding-top:16px;font-size:64px;font-weight:800;animation:grow .9s ease both}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}}
+.empty{flex:1;display:grid;place-items:center;text-align:center;color:var(--soft);font-size:26px}
+.fin{flex-direction:column}
+.fl{flex:1;display:flex;flex-direction:column;gap:12px;max-width:1100px;margin:0 auto;width:100%}
+.fl h1,.fp h1{font-size:clamp(36px,4.4vw,64px);text-align:center}
+.fl .row{animation:none;transition:opacity .5s,transform .5s}
+.fl .row.hid{opacity:0;transform:translateY(18px)}
+.fp{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;animation:in .5s ease}
+.fp .podium{flex:1}
+.pod{height:100%;justify-content:flex-end}
+.pod .nm,.pod .sc{opacity:0;transform:translateY(14px);transition:opacity .5s .5s,transform .5s .5s}
+.pod .blk{background:#ffffff14;color:#ffffff55;animation:none;transform-origin:bottom;transform:scaleY(.18);transition:transform .9s cubic-bezier(.2,1.4,.4,1),background .4s,color .4s}
+.pod.up .blk{transform:none;background:var(--c);color:#1d1a05}
+.pod:not(.up) .blk span{opacity:0}
+.pod.up .nm,.pod.up .sc{opacity:1;transform:none}
+#pd1.up .blk{box-shadow:0 0 60px 10px #ffd23f88;animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 90px 24px #ffd23fbb}}
+.drum{animation:shake .12s linear infinite}
+@keyframes shake{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+</style>
+<main id="stage"><div class="empty">Connessione al server…</div></main>
+
+<style>
+dialog{border:0;border-radius:22px;padding:0;width:min(900px,94vw);max-height:90vh;background:#fff;color:#0d2b2b}
+dialog::backdrop{background:#000a}
+.dl{padding:28px;display:flex;flex-direction:column;gap:16px;font-size:16px}
+.dl h2{font-size:30px}
+.dl textarea{width:100%;height:200px;font:14px/1.4 ui-monospace,Menlo,monospace;border:2px solid #cfdedb;border-radius:12px;padding:12px;resize:vertical}
+.dl .act{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.dl .act button,.dl label.btn{background:#0f3d3e;color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;cursor:pointer}
+.dl .act .sec{background:#e5efed;color:#0d2b2b}
+.dl input[type=file]{display:none}
+.dl ol{margin:0;padding-left:24px;max-height:160px;overflow:auto;color:#3b5f5d}
+.dl pre{background:#f1f6f5;border-radius:10px;padding:12px;margin:0;font-size:13px;overflow:auto}
+.msg{font-weight:600}.msg.err{color:#c0362c}.msg.ok{color:#1f7f43}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000c;padding:12px 22px;border-radius:12px;font-size:18px;display:none}
+</style>
+<dialog id="dlg"><form method="dialog" class="dl" id="dlForm">
+  <h2>Domande del quiz</h2>
+  <div>Carica un file <b>.json</b> o <b>.csv</b> (anche esportato da Excel), oppure incolla qui sotto e premi <b>Usa queste domande</b>.</div>
+  <div class="act">
+    <label class="btn">Scegli file…<input type="file" id="file" accept=".json,.csv,.txt"></label>
+    <button type="button" class="sec" id="bTpl">Inserisci esempio CSV</button>
+    <span class="msg" id="dlMsg"></span>
+  </div>
+  <input id="qtitle" placeholder="Titolo del quiz (facoltativo)" style="font:inherit;padding:10px 12px;border:2px solid #cfdedb;border-radius:12px">
+  <textarea id="paste" placeholder="Incolla JSON o CSV…"></textarea>
+  <details><summary>Formato CSV</summary><pre>domanda;risposta1;risposta2;risposta3;risposta4;corretta;tempo
+Qual è il fiume più lungo d'Italia?;Adige;Po;Tevere;Arno;2;20
+Qual è il simbolo chimico dell'oro?;Ag;Or;Au;Go;3;10</pre>
+  <p><b>corretta</b> = numero della risposta giusta (1-4) o lettera A-D. <b>tempo</b> in secondi (facoltativo, 20 di default). Ogni domanda deve avere <b>da 3 a 12 risposte</b>: lascia vuote le colonne in più, o aggiungi risposta5, risposta6… se servono.</p></details>
+  <div><b>Domande attuali</b> <span id="curCount"></span><ol id="curList"></ol></div>
+  <div class="act"><button type="button" id="bUse">Usa queste domande</button><button class="sec">Chiudi</button></div>
+</form></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+/*INJECT*/
+{
+const KEY = window.HOST_KEY || new URLSearchParams(location.search).get('key') || '';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SHAPES = [
+  '<svg viewBox="0 0 40 40"><path d="M20 5 36 34H4z" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20z" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="3" fill="#fff"/></svg>'];
+const COL = ['var(--a0)','var(--a1)','var(--a2)','var(--a3)','#8e44ad','#e67e22','#16a085','#d63a80','#6d4c41','#3949ab','#7c8c1f','#546e7a'];
+// fino a 4 risposte: forme; con più risposte: lettere A, B, C…
+const ICON = (i, n) => n > 4 ? `<b class="lt">${String.fromCharCode(65+i)}</b>` : SHAPES[i];
+const fmt = c => Math.round(c).toLocaleString('it-IT');
+const secs = ms => (ms/1000).toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})+' s';
+// aggiorna un pezzo di pagina solo se il contenuto è cambiato (evita animazioni che ripartono = "vibrazione")
+const setHTML = (el, h) => { if (el && el._h !== h){ el._h = h; el.innerHTML = h; } };
+// tempi della classifica finale a scalata (uguali su master e telefoni)
+function sched(n){
+  const step = n>12 ? 650 : 1000; let t = 2500; const at = {};
+  for (let r=n; r>=4; r--){ at[r]=t; t+=step; }
+  const sw = n>3 ? t+1500 : 0;
+  at[3] = sw+1500; at[2] = at[3]+2500; at[1] = at[2]+4500;
+  return {at, sw, end: at[1]+500};
+}
+const sgn = c => c===null||c===undefined ? '' : c>0 ? '+'+fmt(c) : c<0 ? '−'+fmt(-c) : '0';
+
+let S = null, offset = 0, viewKey = '', tick = null, polling = false, shownUrl = '';
+const STATE_URL = '/api/state?role=host&key='+encodeURIComponent(KEY);
+
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',3000)}
+async function act(name, body={}){
+  try{
+    const r = await fetch('/api/host/'+name,{method:'POST',headers:{'Content-Type':'application/json','X-Host-Key':KEY},body:JSON.stringify(body)});
+    const j = await r.json(); if(!r.ok) throw new Error(j.error||'Errore'); return j;
+  }catch(e){toast(e.message);throw e}
+}
+const serverNow = () => Date.now() + offset;
+
+function connect(){
+  const es = new EventSource('/events?role=host&key='+encodeURIComponent(KEY));
+  es.onmessage = e => { S = JSON.parse(e.data); offset = S.serverNow - Date.now(); render(); };
+  es.onerror = () => { if(!S) $('#stage').innerHTML='<div class="empty">Server non raggiungibile. È ancora acceso?</div>'; };
+
+  let got=false;
+  es.addEventListener('message', ()=>{ got=true; });
+  setTimeout(()=>{ if(!got && !polling){ es.close(); polling=true; poll(); } }, 4000);
+}
+async function poll(){
+  try{ const r=await fetch(STATE_URL,{cache:'no-store'}); if(r.ok){ S=await r.json(); offset=S.serverNow-Date.now(); render(); } }catch{}
+  setTimeout(poll, 900);
+}
+
+function render(){
+  $('#title').textContent = S.title || 'Quiz Sfida';
+  $('#pcount').textContent = S.players.length + (S.players.length===1?' giocatore':' giocatori');
+  $('#counter').textContent = S.q>=0 && S.phase!=='lobby' ? `Domanda ${S.q+1} di ${S.total}` : `${S.total} domande`;
+  const nb = $('#next');
+  const last = S.q >= S.total-1, finDone = S.phase==='final' && serverNow()-S.finalStart > sched(S.players.length).end;
+  nb.textContent = {lobby:'Inizia',question:'Mostra risposta',reveal:last?'Classifica finale':'Prossima domanda',leaderboard:last?'Classifica finale':'Prossima domanda',final:finDone?'Fine':'Salta animazione'}[S.phase];
+  nb.disabled = finDone || (S.phase==='lobby' && !S.total);
+  $('#bBoard').hidden = !(S.phase==='reveal' && !last);
+  const key = S.phase + ':' + S.q;
+  if (key !== viewKey) { viewKey = key; build(); }
+  update();
+}
+
+function build(){
+  clearInterval(tick); tick = null;
+  const st = $('#stage');
+  if (S.phase==='lobby'){
+    st.innerHTML = `<div class="view">
+      <div class="join"><div class="lbl" id="jlbl"></div><img id="qr" alt="QR code per entrare"><div class="url" id="jurl"></div></div>
+      <div class="lobby-r"><h1 id="lobbyH"></h1><div class="hint">Premi <b>Inizia</b> o la barra spaziatrice quando ci sono tutti. Dopo ogni risposta: spazio = prossima domanda, C = classifica parziale. Clicca × per togliere un giocatore.</div><div class="chips" id="chips"></div></div></div>`;
+  } else if (S.phase==='question' || S.phase==='reveal'){
+    const q = S.question;
+    st.innerHTML = `<div class="view">
+      <div class="qwrap" id="qwrap">
+        <div class="qtop"><div class="qtext">${esc(q.text)}</div>
+          <div class="timer" id="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff22" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="secs"></b></div></div>
+        <div class="qmid"><span><strong id="ans">0</strong> / <span id="tot">0</span> hanno risposto</span></div>
+        <div class="opts${(L=>L>80?' xlong':L>45?' long':'')(Math.max(...q.options.map(o=>o.length)))}${q.options.length>4?' many':''}">${q.options.map((o,i)=>`<div class="opt" id="o${i}" style="background:${COL[i]}">${ICON(i,q.options.length)}<span class="ot">${esc(o)}</span><span class="cnt" id="c${i}"></span><div class="names" id="n${i}"></div><div class="bar" id="b${i}" style="width:0"></div></div>`).join('')}</div>
+      </div>
+      <div class="side" id="side"></div></div>`;
+    if (S.phase==='question'){
+      const ready = document.createElement('div'); ready.className='ready'; ready.id='ready';
+      ready.innerHTML = `<div><div class="s">Domanda ${S.q+1} di ${S.total}</div><div class="n" id="rn">3</div><div class="s">Preparatevi!</div></div>`;
+      $('#qwrap').before(ready); $('#qwrap').style.display='none'; $('#side').style.display='none';
+      tick = setInterval(clock, 100); clock();
+    }
+  } else if (S.phase==='leaderboard'){
+    st.innerHTML = `<div class="view"><div class="board" id="board"><h1>Classifica dopo ${S.q+1} domand${S.q?'e':'a'}</h1><div class="rows" id="rows"></div></div></div>`;
+  } else if (S.phase==='final'){
+    const p = S.players, n = p.length, col = {1:'var(--acc)',2:'#c9d3d2',3:'#e0a46a'}, hh = {1:'82%',2:'62%',3:'46%'};
+    st.innerHTML = `<div class="view fin">
+      <div class="fl" id="flist"><h1>Classifica finale</h1><div class="rows${n-3>8?' two':''}">${p.slice(3).map(x=>`<div class="row hid" id="fr${x.rank}"><span class="r">${x.rank}</span><span class="nm">${esc(x.name)}</span><span class="sc">${fmt(x.score)}</span></div>`).join('')}</div></div>
+      <div class="fp" id="fpod" hidden><h1 id="fwin">Il podio</h1>
+        <div class="podium">${[2,1,3].filter(k=>p[k-1]).map(k=>`<div class="pod" id="pd${k}"><div class="nm">${esc(p[k-1].name)}</div><div class="sc">${fmt(p[k-1].score)} punti</div><div class="blk" style="height:${hh[k]};--c:${col[k]}"><span>${k}</span></div></div>`).join('')}</div></div>
+    </div>`;
+    confettiDone = false;
+    tick = setInterval(finalTick, 100); finalTick();
+  }
+}
+
+function update(){
+  if (S.phase==='lobby'){
+    if ($('#jurl') && ($('#jurl').dataset.u !== S.joinUrl)){ $('#jurl').dataset.u = S.joinUrl; $('#jurl').textContent = S.joinUrl.replace(/^https?:\/\//,'').replace(/\/$/,''); $('#qr').src = '/qr.svg?u='+encodeURIComponent(S.joinUrl); }
+    if ($('#jlbl')) $('#jlbl').textContent = S.joinUrl.startsWith('https') ? 'Inquadra e gioca da qualsiasi rete' : S.tunnel==='starting' ? 'Sto attivando il link per tutte le reti… (per ora solo stessa Wi-Fi)' : S.tunnel==='error' ? 'Link per tutte le reti non ancora attivo, sto riprovando (per ora solo stessa Wi-Fi)' : 'Collegati con il telefono (stessa Wi-Fi)';
+    $('#lobbyH').textContent = S.players.length ? `${S.players.length} in attesa…` : 'In attesa dei giocatori…';
+    setHTML($('#chips'), S.players.map(p=>`<div class="chip${p.online?'':' off'}">${esc(p.name)}<button data-kick="${esc(p.id)}" aria-label="Togli ${esc(p.name)}">×</button></div>`).join(''));
+  }
+  if (S.phase==='question' || S.phase==='reveal'){
+    const online = S.players.filter(p=>p.online||p.answered);
+    $('#ans').textContent = S.answered; $('#tot').textContent = online.length;
+    const rev = S.phase==='reveal';
+    $('#side').classList.toggle('many', online.length>12);
+    setHTML($('#side'), `<h3>${rev?'Punti e tempo di risposta':'Chi ha risposto'}</h3>` + online.map(p=>{
+      const d = rev ? (p.choice===null?'–':'') : (p.answered?'✓':'');
+      return `<div class="pr${p.answered?' y':''}"><span class="d" style="${rev&&p.choice!==null?`background:${COL[p.choice]}`:''}">${d}</span><span class="nm">${esc(p.name)}</span>${rev&&p.ms!==null?`<span class="tm">${secs(p.ms)}</span>`:''}${rev?`<span class="g ${p.gained>0?'p':p.gained<0?'z':''}">${p.gained===null?'0':sgn(p.gained)}</span>`:''}</div>`}).join(''));
+    if (rev){
+      clearInterval(tick); tick=null;
+      $('#timer').style.visibility='hidden';
+      const q=S.question, counts=q.options.map((_,i)=>S.players.filter(p=>p.choice===i));
+      const max=Math.max(1,...counts.map(c=>c.length));
+      q.options.forEach((_,i)=>{
+        $('#o'+i).classList.toggle('win', i===q.correct); $('#o'+i).classList.toggle('dim', i!==q.correct);
+        $('#c'+i).textContent = counts[i].length;
+        $('#n'+i).textContent = counts[i].map(p=>p.name).join(', ');
+        requestAnimationFrame(()=>{ const el=$('#b'+i); if(el) el.style.width = (counts[i].length/max*100)+'%'; });
+      });
+    }
+  }
+  if (S.phase==='leaderboard'){
+    const b=$('#rows'), list=S.players.slice(0,20); b.classList.toggle('two', list.length>10);
+    setHTML(b, list.map((p,i)=>{
+      const mv = p.prevRank ? p.prevRank - p.rank : 0;
+      return `<div class="row" style="animation-delay:${i*.07}s"><span class="r">${p.rank}</span><span class="nm">${esc(p.name)}</span><span class="mv${mv>0?' up':''}">${mv>0?'▲'+mv:mv<0?'▼'+(-mv):''}</span><span class="add${p.gained<0?' neg':''}">${sgn(p.gained)}</span><span class="sc">${fmt(p.score)}</span></div>`}).join(''));
+  }
+}
+
+let confettiDone = false;
+function finalTick(){
+  if (!S || S.phase!=='final') return;
+  const n = S.players.length, {at, sw, end} = sched(n), e = serverNow() - S.finalStart;
+  for (let r=4; r<=n; r++){ const el=$('#fr'+r); if(el) el.classList.toggle('hid', e < at[r]); }
+  const podium = e >= sw;
+  $('#flist').hidden = podium; $('#fpod').hidden = !podium;
+  for (let k=1;k<=3;k++){ const el=$('#pd'+k); if(el) el.classList.toggle('up', e >= at[k]); }
+  $('#fwin').textContent = e >= at[1] && n ? `Vince ${S.players[0].name}!` : e >= at[2] && n>1 ? 'E il vincitore è…' : 'Il podio';
+  $('#fwin').classList.toggle('drum', e >= at[2] && e < at[1]);
+  if (e >= at[1] && n && !confettiDone){ confettiDone = true; confetti(); }
+  if (e > end){ clearInterval(tick); tick=null; render(); }
+}
+
+// coriandoli per il vincitore
+function confetti(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'); c.className='confetti'; document.body.append(c);
+  const x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight;
+  const cols = ['#ffd23f','#e2483d','#2f6fde','#2ea85b','#ffffff','#e9a800'];
+  const ps = Array.from({length:260}, (_,i) => ({x: W/2 + (Math.random()-.5)*W*.2, y: H*.55, vx:(Math.random()-.5)*22, vy:-Math.random()*22-8, s:6+Math.random()*8, r:Math.random()*6, vr:(Math.random()-.5)*.4, c:cols[i%cols.length]}));
+  const t0 = performance.now();
+  (function f(t){
+    x.clearRect(0,0,W,H);
+    for (const p of ps){ p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c; x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); x.restore();
+      if (p.y > H+20 && t-t0 < 5000){ p.x = Math.random()*W; p.y = -20; p.vy = Math.random()*3; p.vx=(Math.random()-.5)*4; } }
+    if (t-t0 < 9000) requestAnimationFrame(f); else c.remove();
+  })(t0);
+}
+
+function clock(){
+  if (!S || S.phase!=='question') return;
+  const t = serverNow();
+  if (t < S.startedAt){ const r=$('#rn'); if(r) r.textContent = Math.ceil((S.startedAt-t)/1000); return; }
+  if ($('#ready')){ $('#ready').remove(); $('#qwrap').style.display=''; $('#side').style.display=''; }
+  if (!$('#arc')) return;
+  const total = S.endsAt - S.startedAt, left = Math.max(0, S.endsAt - t);
+  $('#secs').textContent = Math.ceil(left/1000);
+  $('#arc').style.strokeDashoffset = 276.5 * (1 - left/total);
+  $('#arc').style.stroke = left < 5000 ? 'var(--a0)' : 'var(--acc)';
+}
+
+$('#next').onclick = () => act('next');
+$('#bBoard').onclick = () => act('board');
+document.addEventListener('keydown', e => {
+  if ($('#dlg').open || e.target.closest('textarea,input')) return;
+  if (e.code==='Space' || e.code==='ArrowRight' || e.code==='Enter'){ e.preventDefault(); if(!$('#next').disabled) act('next'); }
+  if (e.code==='KeyC' && !$('#bBoard').hidden) act('board');
+});
+$('#bReset').onclick = async () => {
+  const b=$('#bReset');
+  if (b.dataset.sure){ delete b.dataset.sure; b.textContent='Ricomincia'; await act('reset'); viewKey=''; toast('Punteggi azzerati, si torna alla sala d\'attesa'); }
+  else { b.dataset.sure=1; b.textContent='Sicuro? Clicca ancora'; setTimeout(()=>{delete b.dataset.sure;b.textContent='Ricomincia'},3000); }
+};
+$('#bFull').onclick = () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(()=>{}); };
+$('#stage').addEventListener('click', e => { const k=e.target.closest('[data-kick]'); if(k) act('kick',{id:k.dataset.kick}); });
+
+// ---- caricamento domande ----
+function parseCSV(txt){
+  txt = txt.replace(/^﻿/,'');
+  const first = txt.split(/\r?\n/)[0]; const sep = (first.split(';').length >= first.split(',').length) ? ';' : (first.includes('\t')?'\t':',');
+  const rows=[]; let row=[], cell='', q=false;
+  for (let i=0;i<txt.length;i++){
+    const ch=txt[i];
+    if (q){ if(ch==='"'){ if(txt[i+1]==='"'){cell+='"';i++} else q=false } else cell+=ch; }
+    else if (ch==='"') q=true;
+    else if (ch===sep){ row.push(cell); cell=''; }
+    else if (ch==='\n' || ch==='\r'){ if(ch==='\r'&&txt[i+1]==='\n') i++; row.push(cell); rows.push(row); row=[]; cell=''; }
+    else cell+=ch;
+  }
+  if (cell || row.length){ row.push(cell); rows.push(row); }
+  // colonne: domanda; risposta1 … rispostaN (da 4 a 12); corretta; tempo
+  // con la riga di intestazione si usano le colonne "corretta" e "tempo"; senza, sono le ultime due
+  const out=[]; let ci=-1, ti=-1;
+  rows.forEach(r=>{
+    r = r.map(c=>c.trim()); if (!r.some(Boolean)) return;
+    if (/^domanda|^question/i.test(r[0])){ ci = r.findIndex(c=>/^corrett|^correct/i.test(c)); ti = r.findIndex(c=>/^tempo|^time/i.test(c)); return; }
+    let corr, t, ans;
+    if (ci > 0){ corr = r[ci]; t = ti > 0 ? r[ti] : ''; ans = r.slice(1, Math.min(...[ci, ti].filter(x=>x>0))); }
+    else { while (r.length && !r[r.length-1]) r.pop(); t = r.pop(); corr = r.pop(); ans = r.slice(1); }
+    out.push({domanda:r[0], risposte:ans.filter(Boolean), corretta: /^[a-l]$/i.test(corr)?corr:Number(corr), tempo: Number(t)||20});
+  });
+  return out;
+}
+function parseAny(txt){
+  const s = txt.trim(); if(!s) throw new Error('Niente da caricare');
+  if (s[0]==='{' || s[0]==='[') return JSON.parse(s);
+  return parseCSV(s);
+}
+function fillCurrent(){
+  $('#curCount').textContent = `(${S?S.total:0})`;
+  $('#curList').innerHTML = (S?.questionsList||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+}
+$('#bLoad').onclick = () => { $('#dlMsg').textContent=''; $('#qtitle').value = S?.title||''; fillCurrent(); $('#dlg').showModal(); };
+$('#file').onchange = async e => { const f=e.target.files[0]; if(!f) return; $('#paste').value = await f.text(); e.target.value=''; $('#dlMsg').className='msg'; $('#dlMsg').textContent=f.name+' letto: premi "Usa queste domande"'; };
+$('#bTpl').onclick = () => { $('#paste').value = "domanda;risposta1;risposta2;risposta3;risposta4;corretta;tempo\nQual è il fiume più lungo d'Italia?;Adige;Po;Tevere;Arno;2;20\nQual è il simbolo chimico dell'oro?;Ag;Or;Au;Go;3;10\n"; };
+$('#bUse').onclick = async () => {
+  const m=$('#dlMsg');
+  try{
+    let data = parseAny($('#paste').value);
+    const tt = $('#qtitle').value.trim();
+    if (Array.isArray(data)) data = {titolo: tt || 'Quiz', domande: data}; else if (tt) data.titolo = tt;
+    const j = await act('questions',{quiz:data});
+    m.className='msg ok'; m.textContent=`Caricate ${j.count} domande. Partita azzerata.`; viewKey=''; setTimeout(fillCurrent,300);
+  }catch(e){ m.className='msg err'; m.textContent=e.message; }
+};
+
+connect();
+// tiene sveglio il server online finché il master è aperto
+setInterval(()=>fetch('/ping',{cache:'no-store'}).catch(()=>{}), 60000);
+}
+</script>
+</body>
+</html>
